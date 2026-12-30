@@ -68,6 +68,10 @@ body>main{position:fixed;inset:0;width:auto;margin:0;padding-inline:max(14px,(10
 .player #music{background:linear-gradient(135deg,#1c1c20,#08080a);border:2px solid #fff;border-radius:12px 4px;box-shadow:0 4px 0 #777780}
 li small.credit{text-decoration:underline}
 li small.credit:hover,li small.credit:focus-visible{color:#fff}
+@keyframes press{0%{scale:1}30%{scale:.85}100%{scale:1.35}}
+#enter.out span{animation:press .7s ease forwards}
+@media (prefers-reduced-motion:reduce){#enter.out span{animation:none}}
+#list{gap:40px}
 </style>
 </head>
 <body class="locked">
@@ -97,14 +101,17 @@ const links = [
   "🔨 Tools 🔨",
   ["Lightning Launcher", "Open Apps/Games.", "https://threethan.itch.io/lightning-launcher"],
   ["Ocular Migraine", "just changes stuff ig.", "https://github.com/petermg/TheOcularMigraineMCP/releases"],
+  ["Lib Loader", "library loader", "https://gofile.io/d/1GgTxbXd"],
   "💾 Root/Mods 💾",
-  ["Stripes ADB", "Credits all to @StripesVr", "https://mods.stripes.lol/downloads/adb/stripesadb-783.apk", "https://www.google.com/goto?url=CAESZQHEIkXXisUg9q-knuVBEzniU1wDtlu34MrIYQvs2QcZ7RwtFj4irLhkxZEBIW0eQVex7TXEARquQVjN7wTxFKulFZnPriGzkpg6pe_fUvVPJGZud6xCLIRrf7z5kNgi6xPiNSLe"],
   ["Standy Mods", "Standy Mod APK", "https://mods.stripes.lol/downloads/menus/xere1.apk"],
-  ["Moonlit", "Overlay Mod Menu #1", "https://mods.stripes.lol/downloads/menus/Moonlit.apk"],
-  ["Delta", "Overlay Mod Menu #2", "https://mods.stripes.lol/downloads/menus/DeltaV67.apk"],
   ["Groot", "Only way to root rn", "https://kernel-modding-bot.wannabeweirdguy.workers.dev/download/root"],
   ["Zako Launcher", "only way to mod Gilla rn.", "https://kernel-modding-bot.wannabeweirdguy.workers.dev/download/gilla-modloader"],
-  ["Lib Loader", "library loader", "https://gofile.io/d/1GgTxbXd"],
+  "🖥️ Overlay Mod Menu’s 🖥️",
+  ["Moonlit", "Overlay Mod Menu #1", "https://mods.stripes.lol/downloads/menus/Moonlit.apk"],
+  ["Delta", "Overlay Mod Menu #2", "https://mods.stripes.lol/downloads/menus/DeltaV67.apk"],
+  "💿 ADB’S 💿",
+  ["Stripes ADB", "Credits all to @StripesVr", "https://mods.stripes.lol/downloads/adb/stripesadb-783.apk", "https://www.google.com/goto?url=CAESZQHEIkXXisUg9q-knuVBEzniU1wDtlu34MrIYQvs2QcZ7RwtFj4irLhkxZEBIW0eQVex7TXEARquQVjN7wTxFKulFZnPriGzkpg6pe_fUvVPJGZud6xCLIRrf7z5kNgi6xPiNSLe"],
+  ["DeltaADB", "Key: 67", "67adb.apk"],
 ];
 
 const list = document.getElementById("list");
@@ -179,6 +186,7 @@ song.addEventListener("pause", () => { btn.textContent = "▶"; btn.ariaLabel = 
 const enter = document.getElementById("enter");
 enter.addEventListener("click", () => {
   enter.classList.add("out");
+  song.play().catch(() => {});
   setTimeout(() => enter.remove(), 700);
   document.body.classList.remove("locked");
 });
