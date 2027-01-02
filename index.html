@@ -129,6 +129,73 @@ body:not(.locked) .desc,body:not(.locked) .player,body:not(.locked) .search,body
 @keyframes slam{from{opacity:0;scale:3}}
 @keyframes flip{from{opacity:0;translate:0 50px;rotate:x 90deg}}
 @media (prefers-reduced-motion:reduce){#enter.out{animation-duration:.01s;animation-delay:0s}#enter.out span,.avatar,h1,.desc,.player,.search,#list li{animation:none !important}}
+/* polish */
+#list{gap:18px}
+li.head{display:flex;align-items:center;gap:10px;padding-top:26px;white-space:nowrap;font-size:19px}
+li.head::before,li.head::after{content:"";display:block;flex:1;height:1px;margin:0;animation:none;background:linear-gradient(90deg,transparent,#fff,transparent)}
+#jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:8px}
+#jumps button{padding:6px 13px;font-size:13px;color:#fff;background:#000c;border:1px solid #fff8;border-radius:99px;cursor:pointer}
+#jumps button:hover,#jumps button:focus-visible{background:#fff;color:#000}
+li a{position:relative;overflow:hidden}
+li a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff40 50%,transparent 65%);translate:-110% 0;transition:translate .6s}
+li a:hover::after,li a:focus-visible::after{translate:110% 0}
+/* extras */
+#vol{display:block;width:180px;margin:-12px auto 22px;accent-color:#fff}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:#fff;box-shadow:0 0 10px 2px #fff;z-index:1}
+.shoot{position:fixed;width:120px;height:2px;pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent,#fff);rotate:35deg;animation:shoot 1.2s linear forwards}
+@keyframes shoot{from{translate:0 0;opacity:1}to{translate:360px 250px;opacity:0}}
+li a{transform-style:preserve-3d}
+/* five features */
+#seek{display:flex;align-items:center;justify-content:center;gap:10px;margin:-14px 0 22px;font-size:13px;color:#fff}
+#seek input{width:220px;accent-color:#fff}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;font-size:20px;cursor:pointer;z-index:1;box-shadow:0 0 14px #fff8}
+#up[hidden]{display:none}
+.spark{position:fixed;z-index:5;pointer-events:none;color:#fff;font-style:normal;text-shadow:0 0 8px #fff}
+/* one music box */
+#musicbox{margin:-12px 0 24px;padding:14px 16px 12px;border:2px solid #fff;border-radius:24px;background:#000b;box-shadow:0 0 14px #fff6}
+#musicbox .player,#musicbox #seek,#musicbox #vol{margin:0}
+#musicbox #seek{margin-top:10px}
+#musicbox #seek input{flex:1;width:auto;min-width:0}
+#musicbox #vol{display:block;margin:8px auto 0}
+#musicbox #bars{flex:1;min-width:0;overflow:hidden}
+/* slim music box */
+#musicbox{max-width:360px;margin:-14px auto 20px;padding:7px 12px;border-radius:18px}
+#musicbox #bars{height:26px;gap:2px}
+#musicbox #bars i{height:26px;width:3px}
+#musicbox #seek{margin-top:5px;font-size:11px;gap:7px}
+#musicbox .player{gap:10px}
+#mute{flex:none;background:none;border:0;font-size:17px;cursor:pointer}
+#musicbox #vol{width:70%;margin:4px auto 0}
+#musicbox #vol[hidden]{display:none}
+/* favorites and info */
+#list li:not(.head){position:relative}
+.fav{position:absolute;top:-10px;left:14px;width:28px;height:28px;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;cursor:pointer;z-index:1}
+.fav[aria-pressed="true"]{color:#ffd23f;border-color:#ffd23f;box-shadow:0 0 10px #ffd23f}
+#list li.nofav{display:none}
+#info{text-align:center;color:#fff;font-size:13px;opacity:.75;margin-bottom:24px}
+#jumps button[aria-pressed="true"]{background:#ffd23f;color:#000}
+/* enter screen extras */
+#enter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff}
+#enter span{margin:6px 0}
+#enter img{width:140px;border-radius:50%;box-shadow:0 0 30px #fff8;animation:float 3s ease-in-out infinite}
+#enter strong{font:400 40px Knewave,cursive;text-shadow:0 0 14px #fff}
+#enter em{font-style:normal;font-size:14px;opacity:.75}
+/* tools */
+:root{--glow:#fff}
+li a,.search,#musicbox,#enter span,#enter.out span{border-color:var(--glow);box-shadow:0 0 0 3px #000,0 0 14px 2px var(--glow)}
+#tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+#tools button{padding:6px 12px;font-size:13px;color:#fff;background:#000c;border:1px solid var(--glow);border-radius:99px;cursor:pointer}
+li.head{cursor:pointer}
+body:not(.searching) #list li.shut{display:none}
+li.head.folded{opacity:.55}
+body.nofx #stars,body.nofx .shoot,body.nofx .spark{display:none}
+body.nofx::before{display:none}
+.copy{position:absolute;top:-10px;left:48px;width:28px;height:28px;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;cursor:pointer;z-index:1}
+li.seen b::after{content:" ✓";color:#7dff9b}
+#help,#toast{position:fixed;left:50%;translate:-50% 0;z-index:4;background:#000;color:#fff;border:1px solid var(--glow);border-radius:14px;padding:10px 16px;text-align:center;font-size:14px}
+#toast{bottom:24px}
+#help{top:30%;width:min(300px,90vw);line-height:1.8}
+#help[hidden],#toast[hidden]{display:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Knewave&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&display=swap" rel="stylesheet">
@@ -312,6 +379,230 @@ for (let n = 0; n < 24; n++) {
   s.style.cssText = `left:${Math.random() * 96}%;top:${Math.random() * 96}%;font-size:${8 + Math.random() * 20}px;animation-delay:-${Math.random() * 3}s`;
   document.getElementById("stars").append(s);
 }
+</script>
+<script>
+// quick-jump chips, one per heading
+const jumps = document.createElement("nav");
+jumps.id = "jumps";
+document.getElementById("list").before(jumps);
+</script>
+<script>
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const main = document.querySelector("main"), audio = document.getElementById("song");
+  // volume slider under the player
+  const vol = document.createElement("input");
+  Object.assign(vol, { id: "vol", type: "range", min: 0, max: 1, step: 0.05, value: 1, ariaLabel: "Music volume" });
+  vol.oninput = () => audio.volume = +vol.value;
+  document.querySelector(".player").after(vol);
+  // scroll progress line
+  const bar = document.createElement("div");
+  bar.id = "progress";
+  document.body.append(bar);
+  main.addEventListener("scroll", () => bar.style.width = main.scrollTop / (main.scrollHeight - main.clientHeight || 1) * 100 + "%");
+  if (calm) return;
+  // shooting stars
+  setInterval(() => {
+    const s = document.createElement("div");
+    s.className = "shoot";
+    s.style.left = Math.random() * 70 + "%";
+    s.style.top = Math.random() * 40 + "%";
+    document.body.append(s);
+    setTimeout(() => s.remove(), 1300);
+  }, 2500);
+  // buttons tilt toward the cursor or finger
+  document.querySelectorAll("#list li a").forEach(a => {
+    a.addEventListener("pointermove", e => {
+      const r = a.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      a.style.transform = `perspective(600px) rotateX(${-y * 12}deg) rotateY(${x * 8}deg)`;
+    });
+    a.addEventListener("pointerleave", () => a.style.transform = "");
+  });
+})();
+</script>
+<script>
+(() => {
+  const main = document.querySelector("main"), audio = document.getElementById("song"), logo = document.querySelector(".avatar");
+  // 1. song time and seek bar
+  const row = document.createElement("div");
+  row.id = "seek";
+  row.innerHTML = '<span>0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Song position"><span>-:--</span>';
+  document.getElementById("vol").after(row);
+  const [now, slider, total] = row.children;
+  const clock = s => Number.isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "-:--";
+  const update = () => { now.textContent = clock(audio.currentTime); total.textContent = clock(audio.duration); slider.value = audio.currentTime / audio.duration * 1000 || 0; };
+  ["timeupdate", "loadedmetadata"].forEach(n => audio.addEventListener(n, update));
+  slider.oninput = () => { if (audio.duration) audio.currentTime = slider.value / 1000 * audio.duration; };
+  // 2. back to top arrow
+  const up = document.createElement("button");
+  Object.assign(up, { id: "up", type: "button", textContent: "↑", hidden: true, ariaLabel: "Back to top" });
+  up.onclick = () => main.scrollTo({ top: 0, behavior: "smooth" });
+  document.body.append(up);
+  main.addEventListener("scroll", () => up.hidden = main.scrollTop < 400);
+  // 3. star burst wherever you click
+  addEventListener("pointerdown", e => {
+    for (let i = 0; i < 7; i++) {
+      const s = document.createElement("i"), a = i / 7 * Math.PI * 2;
+      s.className = "spark";
+      s.textContent = "✦";
+      s.style.left = e.clientX - 6 + "px";
+      s.style.top = e.clientY - 9 + "px";
+      document.body.append(s);
+      s.animate([{ translate: "0 0", opacity: 1 }, { translate: `${Math.cos(a) * 45}px ${Math.sin(a) * 45}px`, opacity: 0 }], 500).onfinish = () => s.remove();
+    }
+  });
+  // 4. tap the logo to spin it
+  logo.addEventListener("click", () => logo.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 700, easing: "ease-in-out" }));
+  // 5. logo as the browser tab icon
+  const icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.href = logo.src;
+  document.head.append(icon);
+})();
+</script>
+<script>
+(() => {
+  const box = document.createElement("div"), player = document.querySelector(".player");
+  box.id = "musicbox";
+  player.before(box);
+  box.append(player, document.getElementById("seek"), document.getElementById("vol"));
+})();
+</script>
+<script>
+(() => {
+  const audio = document.getElementById("song"), vol = document.getElementById("vol"), search = document.getElementById("q");
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  // volume tucks behind a speaker button and is remembered
+  const mute = document.createElement("button");
+  Object.assign(mute, { id: "mute", type: "button", textContent: "🔊", ariaLabel: "Show volume" });
+  document.querySelector("#musicbox .player").append(mute);
+  vol.hidden = true;
+  mute.onclick = () => vol.hidden = !vol.hidden;
+  const setVolume = v => { audio.volume = vol.value = v; mute.textContent = v > 0 ? "🔊" : "🔇"; save("volume", v); };
+  vol.oninput = () => setVolume(+vol.value);
+  setVolume(load("volume", 1));
+  // keyboard: K play or pause, M mute, arrows skip
+  addEventListener("keydown", e => {
+    if (e.target === search || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "k") audio.paused ? audio.play() : audio.pause();
+    if (k === "m") audio.muted = !audio.muted, mute.textContent = audio.muted ? "🔇" : "🔊";
+    if (k === "arrowright") audio.currentTime += 10;
+    if (k === "arrowleft") audio.currentTime -= 10;
+  });
+  // favorites
+  const saved = new Set(load("favorites", []));
+  const items = [...document.querySelectorAll("#list li:not(.head)")];
+  let only = false;
+  const chip = document.createElement("button");
+  Object.assign(chip, { type: "button", textContent: "⭐ Favorites" });
+  chip.setAttribute("aria-pressed", "false");
+  document.getElementById("jumps").prepend(chip);
+  const refresh = () => {
+    items.forEach(li => li.classList.toggle("nofav", only && !saved.has(li.querySelector("b").textContent)));
+    document.querySelectorAll("#list .head").forEach(h => {
+      let n = h.nextElementSibling, any = false;
+      while (n && !n.classList.contains("head")) { any ||= !n.classList.contains("nofav"); n = n.nextElementSibling; }
+      h.style.display = only && !any ? "none" : "";
+    });
+  };
+  chip.onclick = () => { only = !only; chip.setAttribute("aria-pressed", only); refresh(); };
+  items.forEach(li => {
+    const name = li.querySelector("b").textContent, star = document.createElement("button");
+    Object.assign(star, { type: "button", className: "fav", textContent: "★", ariaLabel: "Favorite " + name });
+    star.setAttribute("aria-pressed", saved.has(name));
+    star.onclick = () => {
+      saved.has(name) ? saved.delete(name) : saved.add(name);
+      star.setAttribute("aria-pressed", saved.has(name));
+      save("favorites", [...saved]);
+      refresh();
+    };
+    li.append(star);
+  });
+  // clock and link count
+  const info = document.createElement("p");
+  info.id = "info";
+  document.querySelector(".search").before(info);
+  const tick = () => info.textContent = new Date().toLocaleString([], { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  tick();
+  setInterval(tick, 10000);
+})();
+</script>
+<script>
+(() => {
+  const audio = document.getElementById("song"), q = document.getElementById("q"), list = document.getElementById("list");
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const el = (tag, props, parent) => { const n = Object.assign(document.createElement(tag), props); if (parent) parent.append(n); return n; };
+
+  // enter screen: logo, name, greeting, sound hint
+  const enter = document.getElementById("enter");
+  if (enter) {
+    const h = new Date().getHours();
+    const hello = h < 5 ? "up late?" : h < 12 ? "good morning" : h < 18 ? "good afternoon" : "good evening";
+    enter.prepend(el("img", { src: document.querySelector(".avatar").src, alt: "" }), el("strong", { textContent: "skid skid sahur" }), el("em", { textContent: hello }));
+    el("em", { textContent: "🔊 turn your sound on" }, enter);
+  }
+
+  const toast = el("div", { id: "toast", hidden: true, role: "status" }, document.body);
+  let timer;
+  const say = text => { toast.textContent = text; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => toast.hidden = true, 2000); };
+  const copy = (text, done) => navigator.clipboard ? navigator.clipboard.writeText(text).then(() => say(done), () => say("Couldn't copy")) : say("Couldn't copy");
+
+  const tools = el("div", { id: "tools" });
+  document.getElementById("jumps").before(tools);
+  const button = (label, fn) => { const b = el("button", { type: "button", textContent: label }, tools); b.onclick = () => fn(b); return b; };
+
+  // glow colour
+  const colors = [["White", "#fff"], ["Red", "#ff3b4e"], ["Blue", "#3fd0ff"], ["Green", "#4dff88"], ["Purple", "#b36bff"]];
+  let c = load("glow", 0);
+  const paint = b => { document.documentElement.style.setProperty("--glow", colors[c][1]); b.textContent = "🎨 " + colors[c][0]; };
+  paint(button("", b => { c = (c + 1) % colors.length; save("glow", c); paint(b); }));
+  // effects on or off
+  let fx = load("fx", true);
+  const effects = b => { document.body.classList.toggle("nofx", !fx); b.textContent = fx ? "✨ Effects on" : "✨ Effects off"; };
+  effects(button("", b => { fx = !fx; save("fx", fx); effects(b); }));
+  // music speed and repeat
+  const speeds = [1, 1.25, 1.5, 0.75];
+  let s = 0;
+  button("⏩ 1x", b => { s = (s + 1) % speeds.length; audio.playbackRate = speeds[s]; b.textContent = "⏩ " + speeds[s] + "x"; });
+  button("🔁 Repeat on", b => { audio.loop = !audio.loop; b.textContent = audio.loop ? "🔁 Repeat on" : "🔁 Repeat off"; });
+  // share, fullscreen, help
+  button("📤 Share", () => navigator.share ? navigator.share({ title: document.title, url: location.href }).catch(() => {}) : copy(location.href, "Page link copied"));
+  if (document.documentElement.requestFullscreen) button("⛶ Fullscreen", () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  const help = el("div", { id: "help", hidden: true, innerHTML: "/ search · Enter opens first result<br>K play or pause · M mute<br>← → skip 10 seconds<br>Tap a heading to fold it<br>Tap to close" }, document.body);
+  help.onclick = () => help.hidden = true;
+  button("❔ Help", () => help.hidden = !help.hidden);
+
+  // fold sections by tapping a heading
+  list.querySelectorAll(".head").forEach(head => head.onclick = () => {
+    const shut = head.classList.toggle("folded");
+    for (let n = head.nextElementSibling; n && !n.classList.contains("head"); n = n.nextElementSibling) n.classList.toggle("shut", shut);
+  });
+  // copy button and "opened" tick on each link
+  const seen = new Set(load("seen", []));
+  list.querySelectorAll("li:not(.head)").forEach(li => {
+    const a = li.querySelector("a"), name = a.querySelector("b").textContent;
+    el("button", { type: "button", className: "copy", textContent: "⧉", ariaLabel: "Copy " + name + " link" }, li).onclick = () => copy(a.href, name + " link copied");
+    li.classList.toggle("seen", seen.has(name));
+    a.addEventListener("click", () => { seen.add(name); save("seen", [...seen]); li.classList.add("seen"); });
+  });
+  // search: result count, Enter opens the first one
+  const shown = () => [...list.querySelectorAll("li:not(.head):not([hidden]):not(.nofav)")];
+  q.addEventListener("input", () => { document.body.classList.toggle("searching", !!q.value); if (q.value) say(shown().length + " found"); });
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && q.value && shown()[0]) shown()[0].querySelector("a").click(); });
+  // tab title when you leave, and a connection notice
+  const title = document.title;
+  document.addEventListener("visibilitychange", () => document.title = document.hidden ? "come back 👀" : title);
+  addEventListener("offline", () => say("You're offline"));
+  addEventListener("online", () => say("Back online"));
+  // time spent here
+  const stay = el("p", { style: "text-align:center;font-size:12px;opacity:.6;padding:30px 0 0" }, document.querySelector("main"));
+  const start = Date.now();
+  setInterval(() => { const t = Math.floor((Date.now() - start) / 1000); stay.textContent = "you've been here " + Math.floor(t / 60) + "m " + (t % 60) + "s"; }, 1000);
+})();
 </script>
 </body>
 </html>
